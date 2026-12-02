@@ -20,16 +20,17 @@ Read those files first, then:
    Treat Justin-authored inline comments that explicitly ask his AI to add detail, add details, or explain something
    as high-priority review work.
    Address those threads before creating new comments, following the existing-thread policy below.
-3. Review according to the guidelines.
-4. Provide structured feedback with specific line references.
-5. Only add comments to files on specific lines or the file itself or respond to existing comments if they are relevant to the review.
+3. Resolve each existing thread whose feedback is done, following [Resolving Done Threads](#resolving-done-threads).
+4. Review according to the guidelines.
+5. Provide structured feedback with specific line references.
+6. Only add comments to files on specific lines or the file itself or respond to existing comments if they are relevant to the review.
   Always make it clear that you are AI by prefixing comments with how you identify yourself as AI.
   When a review comment was directly influenced by a specific hint or direction from Justin in the chat, note this in the comment (e.g., "🤖 AI Review (influenced directly by Justin): ...") to distinguish it from independently generated feedback.
   Never comment directly on the pull request and only comment in files.
   Reply to existing relevant comment threads instead of starting new threads in a file.
   Follow [Replies to Existing Review Threads](#replies-to-existing-review-threads), including its exception to the pending default.
   Apply that policy to Justin-authored threads that explicitly ask his AI to add more detail, provide details, or explain the reasoning, for example "My AI will explain why."
-6. In the final response, include a Markdown link to the reviewed PR so Justin can open it quickly.
+7. In the final response, include a Markdown link to the reviewed PR so Justin can open it quickly.
 
 ## Replies to Existing Review Threads
 
@@ -45,6 +46,24 @@ For explicit draft-only requests, or when publication is not otherwise authorize
 
 Identify the existing root comment or thread ID before writing, then verify the returned reply references that same parent or thread.
 If a duplicate was already created, preserve its content, correct the placement within the authorized scope, and remove only that duplicate.
+
+## Resolving Done Threads
+
+A review covers the existing threads as well as new findings.
+Resolve open threads whose feedback is already done.
+A request to review a pull request authorizes these resolutions; they are not held as pending feedback.
+
+Read every unresolved review thread, including the outdated ones, from any reviewer.
+Resolve a thread only when all of these hold:
+
+- The code at the reviewed head commit does what the feedback asked.
+  Verify it in the file exported at that commit, as in [Verifying Line Numbers](#verifying-line-numbers-critical--do-not-skip).
+  A reply that says "done", or a thread that the provider marks outdated, is not evidence.
+- The thread holds no question or disagreement that still waits for an answer.
+- The applicable companion skill does not reserve the thread, such as the threads of an automated reviewer that Justin handles himself.
+
+Leave a thread open when the feedback is partly done, was declined, or cannot be verified.
+Resolving needs no reply.
 
 ## Review Heuristics
 
