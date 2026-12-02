@@ -84,10 +84,10 @@ Make the actor the subject, and put the verb right after it.
 
 | Write | Instead of |
 |---|---|
-| Merge Garden ejected the PR. | The PR was ejected by Merge Garden. |
+| Joseph rejected the PR. | The PR was rejected by Joseph. |
 | I ruled out a Verdict change. | A Verdict change is ruled out. |
 | The retry is running. | Retry running. |
-| Merge Garden enqueues the PR when CI passes. | Once CI passes, enqueued by Merge Garden the PR is. |
+| JoinEden enqueues the PR when CI passes. | Once CI passes, enqueued by JoinEden the PR is. |
 
 Keep every article and verb that a fluent writer would use, even when a fragment is shorter.
 
