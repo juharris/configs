@@ -34,9 +34,9 @@ This applies to all messages: DMs, channel posts. Never send a message without t
 
 **GitHub examples:**
 
-> 🤖 *This comment was written by AI on behalf of Justin.*
+> 🤖 *This comment was written by AI on behalf of Justin Harris.*
 
-> 🤖 *This comment was written by AI, but influenced directly and reviewed by Justin.*
+> 🤖 *This comment was written by AI, but influenced directly and reviewed by Justin Harris.*
 
 This applies to all comments: new threads, replies, and PR review comments. Never send a message without this prefix.
 
