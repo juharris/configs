@@ -68,6 +68,12 @@ Do not delete existing comments when making changes, unless the comments are not
 There are often existing comments that explain why the code is doing something and those comments should be preserved, unless they are no longer true.
 Retain most existing comments and add new comments as necessary to explain why the code is doing something, but do not delete existing comments unless they are no longer true.
 
+## Documentation
+
+Avoid detailed documentation across files, because it is hard to maintain.
+Do not restate in one file, such as a `README.md`, the details that another file already makes clear, such as a condition in a pipeline configuration.
+Point to the file that defines the behavior instead.
+
 ## Markdown Formatting
 
 - Preserve intentional sentence wrapping in `.md` files.
