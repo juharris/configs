@@ -69,7 +69,7 @@ Beware of the usage of `uniq` and comment with suggestions for optimizations to 
 
 ## Unique Identifiers
 
-When available, prefer ULID with `ULID.generate` or `SecureRandom.base58` over `SecureRandom.uuid` for shorter strings that are also easier copy by double clicking.
+When available, prefer ULID with `ULID.generate` or `SecureRandom.base58` over `SecureRandom.uuid` for shorter strings that are also easier to copy by double clicking.
 
 ## Type Checking
 

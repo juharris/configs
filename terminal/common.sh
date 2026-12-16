@@ -139,9 +139,7 @@ alias ...='cd ../..'
 # Git
 alias gc='git checkout'
 alias gsw='git switch'
-if ! type gs > /dev/null 2>&1; then
-	alias gs='git switch'
-fi
+alias gs='git switch'
 
 g() {
 	if [ "$#" -eq 0 ]; then

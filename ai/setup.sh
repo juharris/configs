@@ -27,7 +27,7 @@ SKILL_TARGETS=(
 )
 
 CONTEXT_TARGETS=(
-  "$CLAUDE_DIR/CLAUDE.md"
+  "$CLAUDE_DIR/AGENTS.md"
   "$CODEX_DIR/AGENTS.md"
   "$COPILOT_DIR/copilot-instructions.md"
   "$HOME/.pi/agent/AGENTS.md"
@@ -71,7 +71,19 @@ remove_previous_link() {
   fi
 }
 
+# Claude Code loads both ~/.claude/CLAUDE.md and ~/.claude/AGENTS.md,
+# so a CLAUDE.md link left from before this script switched to AGENTS.md would put the same instructions into the context twice.
+remove_superseded_claude_md_link() {
+  local superseded="$CLAUDE_DIR/CLAUDE.md"
+  if [ -L "$superseded" ] && [ "$(readlink "$superseded")" = "$SCRIPT_DIR/AGENTS.md" ]; then
+    rm "$superseded"
+    echo -e "${YELLOW}Removed superseded link $superseded because Claude Code now reads $CLAUDE_DIR/AGENTS.md${NC}"
+  fi
+}
+
 configure_windows_symlinks
+
+remove_superseded_claude_md_link
 
 link_skills() {
   local dest_dir="$1"

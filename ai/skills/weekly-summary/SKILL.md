@@ -20,13 +20,17 @@ Check for the current user's Slack messages in the last week with the most react
 Also look for pull requests they reviewed or commented on a lot.
 Look for pull requests they approved or requested changes.
 
-Check the calendar for meetings in the period. Include notable meetings (project syncs, reviews, 1:1s with decisions) as context for what the user worked on, and summarize them alongside PRs and Slack activity.
+Check the calendar for meetings in the period.
+Include notable meetings (project syncs, reviews, 1:1s with decisions) as context for what the user worked on, and summarize them alongside PRs and Slack activity.
 
 Write the entire summary in a single markdown code block so that it can easily be copied into another tool.
 
 ## Discretion with private sources
 
-Summaries are shared with colleagues and leadership, so use discretion when drawing from DMs, private channels, and 1:1 meetings. It's fine to mention projects, themes, outcomes, and collaborators — e.g. "Nick and I discussed improving the token cache" is fine. Don't quote private messages verbatim, and don't attach names to anything negative or sensitive (criticism, conflict, performance, hiring). Keep it at the "what I worked on" level, not the "what was said" level.
+Summaries are shared with colleagues and leadership, so use discretion when drawing from DMs, private channels, and 1:1 meetings.
+It's fine to mention projects, themes, outcomes, and collaborators, e.g. "Nick and I discussed improving the token cache" is fine.
+Don't quote private messages verbatim, and don't attach names to anything negative or sensitive (criticism, conflict, performance, hiring).
+Keep it at the "what I worked on" level, not the "what was said" level.
 
 ## Steps
 
@@ -42,7 +46,8 @@ Summaries are shared with colleagues and leadership, so use discretion when draw
    gh search prs --author @me --created ">=$DATE" --state open --json repository,title,body,url,createdAt,number --limit 100
    ```
 
-4. Search for issues created in the last week across all repos. Issues capture intent and planning work that doesn't show up as a PR:
+4. Search for issues created in the last week across all repos.
+   Issues capture intent and planning work that doesn't show up as a PR:
    ```
    gh search issues --author @me --created ">=$DATE" --json repository,title,body,url,state,createdAt,number --limit 100
    ```
@@ -68,10 +73,10 @@ Summaries are shared with colleagues and leadership, so use discretion when draw
 
    **`<owner/repo>`**
 
-   - **Merged PRs** — list each with title, PR number (linked to URL), and a one-sentence description of what was accomplished based on the PR title and body.
-   - **Open PRs** — list each with title, PR number (linked to URL), and current status.
-   - **Issues filed** — list each issue the user opened in the period with title, issue number (linked to URL), and a one-sentence summary of the problem or proposal.
-   - **Notable Reviews** — list any PRs where the user was a reviewer, especially those they approved or requested changes on, with links and brief descriptions.
+   - **Merged PRs**: list each with title, PR number (linked to URL), and a one-sentence description of what was accomplished based on the PR title and body.
+   - **Open PRs**: list each with title, PR number (linked to URL), and current status.
+   - **Issues filed**: list each issue the user opened in the period with title, issue number (linked to URL), and a one-sentence summary of the problem or proposal.
+   - **Notable Reviews**: list any PRs where the user was a reviewer, especially those they approved or requested changes on, with links and brief descriptions.
 
    After the repository sections, include a **Notable Slack Activity** section with:
    - Messages that received many reactions or sparked significant threads

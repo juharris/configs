@@ -15,7 +15,7 @@ If a companion already loaded this skill, continue the combined workflow without
 ## Overview
 
 Peer feedback forms typically include:
-- **Rating questions** (scaled 1–5) covering craft excellence, ownership of outcomes, trust/collaboration, and execution speed — each with an optional note
+- **Rating questions** (scaled 1–5) covering craft excellence, ownership of outcomes, trust/collaboration, and execution speed: each with an optional note
 - **A team-fit question** about how strongly you'd advocate to work with this person
 - **A craft impact narrative** asking how they applied their skills over the review period with specific examples
 - **A growth narrative** asking what would unlock even greater impact
@@ -31,7 +31,7 @@ Look up the person to confirm their identity and role. Gather:
 
 ## Step 2: Gather Evidence of Interactions
 
-Search broadly across all available channels to find evidence of working together. Cast a wide net — the more specific examples, the better the feedback.
+Search broadly across all available channels to find evidence of working together. Cast a wide net: the more specific examples, the better the feedback.
 
 ### GitHub Interactions
 
@@ -80,16 +80,16 @@ Search Slack for conversations and threads involving this person:
 
 Organize the gathered evidence into themes that map to the feedback dimensions:
 
-1. **Craft excellence** — Quality of their code, technical decisions, thoroughness of reviews, depth of knowledge
-2. **Ownership of outcomes** — Did they drive projects end-to-end? Did they go beyond just their assigned work?
-3. **Trust and collaboration** — How they interact with others, whether they elevate the team, reliability, communication quality
-4. **Execution speed** — Turnaround on reviews, pace of shipping, ability to unblock others quickly
+1. **Craft excellence**: Quality of their code, technical decisions, thoroughness of reviews, depth of knowledge
+2. **Ownership of outcomes**: Did they drive projects end-to-end? Did they go beyond just their assigned work?
+3. **Trust and collaboration**: How they interact with others, whether they elevate the team, reliability, communication quality
+4. **Execution speed**: Turnaround on reviews, pace of shipping, ability to unblock others quickly
 
 ## Step 4: Draft Feedback
 
 ### Rating Questions (1–5 scale)
 
-For each rating dimension, suggest a score and draft an optional note grounded in specific evidence. Only include notes where you have concrete examples — it's better to skip a note than write a generic one.
+For each rating dimension, suggest a score and draft an optional note grounded in specific evidence. Only include notes where you have concrete examples: it's better to skip a note than write a generic one.
 
 ### Team-Fit Question
 
@@ -100,36 +100,33 @@ Ground this in the pattern of evidence, not a single interaction.
 
 Write a detailed response covering:
 - **Specific examples** of how they applied their craft skills (reference real PRs, reviews, discussions, or projects by name)
-- **Why each example matters** — connect their work to broader team or organizational impact
-- **Patterns you've observed** — recurring strengths that go beyond one-off instances
+- **Why each example matters**: connect their work to broader team or organizational impact
+- **Patterns you've observed**: recurring strengths that go beyond one-off instances
 
-Use a tone that is honest, specific, and constructive. Avoid vague praise like "they're great" — always tie it back to evidence.
+Use a tone that is honest, specific, and constructive. Avoid vague praise like "they're great": always tie it back to evidence.
 
 ### Growth Narrative
 
 Write a thoughtful response about what would unlock greater impact. This should be:
-- **Specific and actionable** — not generic advice like "keep doing what you're doing"
-- **Grounded in observations** — based on patterns you've seen, not hypotheticals
-- **Framed positively** — as opportunities for growth, not criticisms
+- **Specific and actionable**: not generic advice like "keep doing what you're doing"
+- **Grounded in observations**: based on patterns you've seen, not hypotheticals
+- **Framed positively**: as opportunities for growth, not criticisms
 - If you genuinely don't see clear areas for growth from the evidence, say so honestly and suggest areas where you lack visibility
 
 ## Output Format
 
 Present the drafted feedback in a clear format that can be easily copied into the feedback form:
 
-1. **Evidence Summary** — brief inventory of interactions found (PRs reviewed, Slack threads, shared projects, etc.)
-2. **Rating Suggestions** — each dimension with score and optional note
-3. **Team-Fit Suggestion** — recommended response with rationale
-4. **Craft Impact Narrative** — full draft ready to paste
-5. **Growth Narrative** — full draft ready to paste
+1. **Evidence Summary**: brief inventory of interactions found (PRs reviewed, Slack threads, shared projects, etc.)
+2. **Rating Suggestions**: each dimension with score and optional note
+3. **Team-Fit Suggestion**: recommended response with rationale
+4. **Craft Impact Narrative**: full draft ready to paste
+5. **Growth Narrative**: full draft ready to paste
 
 Write the craft impact and growth narratives in markdown code blocks so they can be easily copied.
 
 ## Guidelines
 
-- Be specific. Generic feedback is not useful.
-- Every claim should be traceable to a real interaction or observation.
-- If you lack evidence for a dimension, say so — it's better to skip than fabricate.
-- The review period is typically the last 6 months. Focus evidence gathering on that window.
+- The review period is typically the last 6 months.
+  Focus evidence gathering on that window.
 - Write in first person as if the current user is the author.
-- Keep the tone professional, honest, and constructive.
