@@ -4,19 +4,18 @@ Personal configuration files for Claude Code and other AI tools.
 
 ## Contents
 
-- `AGENTS.md`: Personal instructions loaded by AI tools in all projects (symlinked to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.copilot/copilot-instructions.md`, and `~/.pi/agent/AGENTS.md`)
-- `code-review-guidelines.md`: Guidelines for the `/review-pr` skill
-- `skills/`: Custom Claude Code skills
-- `setup.sh`: Script to create symlinks for a new machine
+- `AGENTS.md`: Personal instructions loaded by AI tools in all projects.
+  [setup.sh](setup.sh) lists each tool's destination, including [Claude Code's user instructions](https://code.claude.com/docs/en/memory).
+- `code-review-guidelines.md`: Review criteria for the `/review-pr` skill, which `AGENTS.md` also points to for general coding guidelines.
+- `javascript/code-guidelines.md` and `ruby/code-guidelines.md`: Language-specific guidelines.
+- `skills/`: Custom skills, one directory per skill with a `SKILL.md` and any supporting files it links to.
+- `setup.sh`: Script to create the symlinks on a new machine.
 
 ## Setup on a New Machine
 
-### 1. Clone or copy this directory
+### 1. Clone or copy the repository
 
-```bash
-mkdir -p ~/workspace/configs
-# Copy or clone this ai/ directory to ~/workspace/configs/ai/
-```
+Keep both `ai/` and [blogs/](../blogs/README.md) under `~/workspace/configs/` so the links in `AGENTS.md` resolve.
 
 ### 2. Run the setup script
 
@@ -48,5 +47,6 @@ This will review PR #123 using your personal guidelines.
 
 1. Create a directory in `skills/` with the skill name.
 2. Add a `SKILL.md` file with YAML frontmatter and instructions.
+   Put long reference material in a separate file next to it and link to that file, so the skill stays short once it loads.
 3. Run the setup steps from above.
-  The skill will be available as `/<skill-name>` in Claude Code.
+   The skill will be available as `/<skill-name>` in Claude Code.

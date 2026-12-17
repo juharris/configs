@@ -71,6 +71,20 @@ remove_previous_link() {
   fi
 }
 
+# Claude Code reads ~/.claude/CLAUDE.md as the user's instructions in every session.
+# It reads ~/.claude/AGENTS.md only as a project file of the home directory:
+# not for a project outside the home directory, and by default not for a project that has its own CLAUDE.md.
+# Verified on 2026-12-17 with Claude Code 2.1.335.
+# An earlier version of this script linked AGENTS.md there, and keeping both links loads the instructions twice.
+# Retire only our own link, after the CLAUDE.md link is in place.
+remove_superseded_agents_md_link() {
+  local superseded="$CLAUDE_DIR/AGENTS.md"
+  if [ -L "$superseded" ] && [ "$(readlink "$superseded")" = "$SCRIPT_DIR/AGENTS.md" ]; then
+    rm "$superseded"
+    echo -e "${YELLOW}Removed superseded link $superseded because Claude Code reads $CLAUDE_DIR/CLAUDE.md in every session${NC}"
+  fi
+}
+
 configure_windows_symlinks
 
 link_skills() {
@@ -102,9 +116,15 @@ link_context() {
   local target_dir=$(dirname "$target")
   mkdir -p "$target_dir"
 
-  remove_previous_link "$SCRIPT_DIR/AGENTS.md" "$target"
-  if [ -f "$target" ]; then
-    echo -e "${RED}Error: $target exists as a file. Please remove or backup it manually.${NC}"
+  if [ -L "$target" ]; then
+    if [ "$(readlink "$target")" = "$SCRIPT_DIR/AGENTS.md" ]; then
+      return 0
+    fi
+  elif [ -f "$target" ]; then
+    remove_previous_link "$SCRIPT_DIR/AGENTS.md" "$target"
+  fi
+  if [ -L "$target" ] || [ -e "$target" ]; then
+    echo -e "${RED}Error: $target already exists. Please move it aside before retrying.${NC}"
     return 1
   fi
 
@@ -115,6 +135,8 @@ link_context() {
 for context_target in "${CONTEXT_TARGETS[@]}"; do
   link_context "$context_target"
 done
+
+remove_superseded_agents_md_link
 
 echo ""
 echo -e "${GREEN}✓ Setup complete.${NC} Verify with:"
