@@ -5,7 +5,7 @@ Personal configuration files for Claude Code and other AI tools.
 ## Contents
 
 - `AGENTS.md`: Personal instructions loaded by AI tools in all projects.
-  `setup.sh` lists the paths it links to, such as `~/.claude/AGENTS.md` for Claude Code.
+  [setup.sh](setup.sh) lists each tool's destination, including [Claude Code's user instructions](https://code.claude.com/docs/en/memory).
 - `code-review-guidelines.md`: Review criteria for the `/review-pr` skill, which `AGENTS.md` also points to for general coding guidelines.
 - `javascript/code-guidelines.md` and `ruby/code-guidelines.md`: Language-specific guidelines.
 - `skills/`: Custom skills, one directory per skill with a `SKILL.md` and any supporting files it links to.
@@ -13,12 +13,9 @@ Personal configuration files for Claude Code and other AI tools.
 
 ## Setup on a New Machine
 
-### 1. Clone or copy this directory
+### 1. Clone or copy the repository
 
-```bash
-mkdir -p ~/workspace/configs
-# Copy or clone this ai/ directory to ~/workspace/configs/ai/
-```
+Keep both `ai/` and [blogs/](../blogs/README.md) under `~/workspace/configs/` so the links in `AGENTS.md` resolve.
 
 ### 2. Run the setup script
 

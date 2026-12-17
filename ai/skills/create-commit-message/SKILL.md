@@ -1,7 +1,6 @@
 ---
 name: create-commit-message
-description: Create commit messages using personal guidelines. Use this skill to get instructions on how to create commit messages and what to include in the commit message.
-allowed-tools: Read, Grep
+description: Write commit messages and PR titles using component tags, imperative titles, and commit attribution rules.
 ---
 
 # Git Commit Messages
@@ -34,7 +33,9 @@ Use the parent or ancestor folder name that identifies the project within the mo
 - Good: `[agent-server][config] Add ...`
 - Bad: `[config] Add ...`, because it does not say which project in the monorepo changed.
 
-Determine the project folder from the current working directory relative to the repo root.
+Determine the project from the repository-relative paths in the diff being described.
+For a commit, use the changes going into that commit.
+For a PR title, use the full PR diff.
 Use the most specific folder that identifies the project, typically the last segment of the zone path.
 In repos such as the optify monorepo, the first tag is typically the coding language when only one language changed, which sometimes requires looking at the parent's parent folder.
 

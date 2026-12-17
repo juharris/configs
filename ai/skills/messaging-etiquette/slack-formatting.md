@@ -6,7 +6,7 @@ First verified on 2026-05-11, per the Git history of these notes; re-verify a cl
 
 ## Slack drafts (`tool-gateway`'s `slack_send_message_draft`)
 
-Empirically verified by sending drafts to Justin's self-DM and reading the compose box visually.
+Empirically verified by sending drafts to the user's self-DM and reading the compose box visually.
 
 - **Success signal: `draft_id` in the response, not the `result` text.**
   The tool always returns `"result": "Draft message is created. They can edit it before sending."` regardless of whether anything was written.

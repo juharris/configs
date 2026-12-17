@@ -19,7 +19,7 @@ These rules come from instructional-design research, cited after the list.
   Name what was left out in one sentence so the user can ask for it.
 - Keep it short enough to read in a few minutes, and answer in chat instead of writing a long document unless the user asks for one.
 - Do not explain what an experienced developer already knows, such as how a read-write lock or a bit array works.
-- Verify every claim against the code before writing it.
+- Verify implementation details against the code, and concepts or external behavior against authoritative references, before writing.
   A short, correct explanation beats a long one that needs corrections.
 
 ## Evidence

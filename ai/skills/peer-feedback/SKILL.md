@@ -6,11 +6,9 @@ argument-hint: "[person's name]"
 
 # Peer Feedback
 
-Draft peer feedback for **$0** by gathering evidence of interactions and producing thoughtful, specific responses.
+Draft peer feedback for the person named in the request (`$ARGUMENTS` in Claude Code).
 
-Before gathering evidence, load the applicable installed organization or provider companion skill for this workflow, such as `<organization>-peer-feedback`.
-Apply its provider discovery, commands, and links to the resources it covers; GitHub examples below apply only to GitHub resources.
-If a companion already loaded this skill, continue the combined workflow without reloading either skill or repeating completed steps.
+Follow the Companion Skills section of `AGENTS.md` for `<organization>-peer-feedback` when applicable.
 
 ## Overview
 
@@ -24,14 +22,17 @@ Your job is to gather as much evidence as possible, then draft responses grounde
 
 ## Step 1: Identify the Person
 
-Look up the person to confirm their identity and role. Gather:
+Confirm the person's identity and role before collecting evidence.
+If several people match, ask the user which person they mean.
+
 - Their full name, title, team, and discipline
 - Their GitHub handle
 - Their Slack user ID
 
 ## Step 2: Gather Evidence of Interactions
 
-Search broadly across all available channels to find evidence of working together. Cast a wide net: the more specific examples, the better the feedback.
+Use the requested review period, usually the last six months.
+Verify the dates of the interactions themselves, including on PRs opened before the period.
 
 ### GitHub Interactions
 
@@ -39,14 +40,14 @@ Search for pull requests, code reviews, issues, and discussions where both of yo
 
 - **PRs they authored that I reviewed or commented on:**
   ```
-  gh search prs --author <their-github-handle> --reviewed-by @me --json repository,title,url,number,mergedAt --limit 50
-  gh search prs --author <their-github-handle> --commenter @me --json repository,title,url,number,mergedAt --limit 50
+  gh search prs --author <their-github-handle> --reviewed-by @me --json repository,title,url,number --limit 50
+  gh search prs --author <their-github-handle> --commenter @me --json repository,title,url,number --limit 50
   ```
 
 - **PRs I authored that they reviewed or commented on:**
   ```
-  gh search prs --author @me --reviewed-by <their-github-handle> --json repository,title,url,number,mergedAt --limit 50
-  gh search prs --author @me --commenter <their-github-handle> --json repository,title,url,number,mergedAt --limit 50
+  gh search prs --author @me --reviewed-by <their-github-handle> --json repository,title,url,number --limit 50
+  gh search prs --author @me --commenter <their-github-handle> --json repository,title,url,number --limit 50
   ```
 
 - **Issues and discussions where we both participated:**
@@ -89,7 +90,8 @@ Organize the gathered evidence into themes that map to the feedback dimensions:
 
 ### Rating Questions (1–5 scale)
 
-For each rating dimension, suggest a score and draft an optional note grounded in specific evidence. Only include notes where you have concrete examples: it's better to skip a note than write a generic one.
+Tie each suggested rating and optional note to a specific interaction.
+If the evidence for a dimension is insufficient, say so and leave the score open for the user.
 
 ### Team-Fit Question
 
@@ -127,6 +129,5 @@ Write the craft impact and growth narratives in markdown code blocks so they can
 
 ## Guidelines
 
-- The review period is typically the last 6 months.
-  Focus evidence gathering on that window.
+- Keep private quotes and DM links out of the text intended for the feedback form.
 - Write in first person as if the current user is the author.

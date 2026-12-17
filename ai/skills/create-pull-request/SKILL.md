@@ -1,18 +1,14 @@
 ---
 name: create-pull-request
-description: Create pull requests using personal guidelines. Use this skill to get instructions on how to create pull requests and what to include in the pull request description.
-allowed-tools: Read, Grep
+description: Create a draft pull request, select reviewers, or update an open PR's title and description after a push.
 ---
 
 # Pull Requests
 
-Before choosing a remote or pull-request command, load the applicable installed organization or provider companion skill for this workflow, such as `<organization>-create-pull-request`.
-Apply its provider discovery, commands, and links to the resources it covers; GitHub examples below apply only to GitHub resources.
-Keep this skill's draft, description, and reviewer-selection requirements.
-If a companion already loaded this skill, continue the combined workflow without reloading either skill or repeating completed steps.
+Follow the Companion Skills section of `AGENTS.md` for `<organization>-create-pull-request` when applicable.
 
 When asked to make a pull request, first check the current branch and the staged changes.
-Follow the branch rules in the Git section of the user's global instructions (`AGENTS.md`): never commit to the default branch, and create a `jus/` branch in shared repositories.
+Follow the staging and branch rules in the Git section of the user's global instructions (`AGENTS.md`).
 Use the /create-commit-message skill for the commit message and for the pull request title.
 
 ## Creating Pull Requests
@@ -24,7 +20,7 @@ Do not ask the user to review or approve the pull request title or description b
 This instruction overrides repository-local or other skill steps that require draft review before pull request creation.
 Ask for clarification only when a material ambiguity cannot be resolved from the request, diff, or repository instructions.
 
-Push the branch before creating the pull request.
+For a request limited to drafting a title or description in chat, return the proposed text there.
 
 ### Fast Path for Already-Pushed Branches
 
@@ -32,10 +28,12 @@ When the user says the branch and commit are already pushed, do not troubleshoot
 Use this focused sequence:
 
 1. Verify the current branch and working tree with `git status --short --branch`.
-2. Verify the branch exists remotely with `git ls-remote --heads origin <branch>`.
-3. Check for an existing PR with `gh pr list --head <branch> --json number,title,url,state`.
-4. Read the local diff with `git diff origin/<base>...HEAD --stat` and `git diff origin/<base>...HEAD --name-only`.
-5. Create the draft PR.
+2. Compare `git rev-parse HEAD` with the SHA from `git ls-remote origin refs/heads/<branch>` when using `origin`.
+   Resolve any mismatch before describing the remote changes.
+3. Check for an existing PR with `gh pr list --head <branch> --json number,title,url,baseRefName,headRepositoryOwner,headRepository,headRefOid`.
+   Reuse a matching open PR for the same head repository, branch, and base.
+4. Read the full diff against the current target branch, for example `git diff origin/<base>...HEAD` with an up-to-date base ref.
+5. Follow the description and reviewer steps below, skipping the push and any completed steps.
 
 ## Pull Request Description
 
@@ -106,8 +104,9 @@ Keep those requests, but still add the evidence-based reviewers from the order a
 
 ## Submitting
 
-Use `git push -u origin <branch-name>` and `gh pr create --draft` by default.
-When using `gh pr create`, provide the PR title and body from this skill instead of relying only on `--fill`.
+Push the branch before creating the PR, using `git push -u origin <branch-name>` by default.
+Check for a matching open PR before creating one, including after an interrupted attempt.
+For GitHub, save the Markdown to a temporary file and pass `--title` and `--body-file` to `gh pr create --draft`.
 
 ### Opening the Finished Pull Request
 
@@ -118,16 +117,14 @@ Do not open the PR early, because the user should land on the finished PR with t
 
 ## Keeping the PR Description in Sync After Follow-Up Commits
 
-After any additional commit or push to an already-open PR (review feedback, squashes, reverts, amends, etc.), always:
+After pushing changes to an open PR, use the provider's published state.
 
-1. Re-fetch the current PR body with `gh pr view <number> --repo <owner>/<repo> --json body -q .body` so you see what is actually on GitHub, because people often edit the description there after the first draft.
-2. Re-read the PR's current diff so the description describes the code that now exists, not what existed at initial submission.
-   Use `git diff origin/<base>...HEAD --stat` for a local summary.
-   Use `gh pr diff <number> --repo <owner>/<repo>` for the GitHub PR diff.
-   Use `gh pr diff <number> --repo <owner>/<repo> --name-only` for the GitHub PR file list.
-   Do not pass `--stat` to `gh pr diff`.
-3. If the summary or any verification section no longer matches the diff (a feature was reverted, scope shrunk, new files were added, etc.), update the PR body with `gh pr edit <number> --repo <owner>/<repo> --body "..."`.
-4. If the PR title no longer describes the diff, update it with `--title` in the same `gh pr edit` call.
+1. Read `gh pr view <url> --json title,body,headRefOid` and verify that the head matches the push.
+2. Compare the current title, summary, diagrams, and verification steps with `gh pr diff <url>`, or `gh pr diff <url> --name-only` for the file list.
+   `gh pr diff` has no `--stat` flag.
+3. Preserve edits made on the provider and update only stale content with `gh pr edit <url>`.
+   Use `--body-file` for a revised description and `--title` for a revised title.
+4. Read back the updated PR to verify the changes.
 
 ## Reporting Back to the User
 

@@ -5,41 +5,42 @@ description: Use this skill when sending or drafting messages on behalf of the u
 
 # Messaging Etiquette
 
-Follow these rules whenever sending messages on behalf of the user.
+Apply these rules to drafts, edits, and messages sent on the user's behalf.
 
 ## Drafts vs Sent Messages
 
-When the user asks to "draft" a Slack message, create a native Slack draft using `tool-gateway`'s `slack_send_message_draft` MCP tool.
-Do not just write proposed text in the chat conversation.
-A real Slack draft appears in the compose box of the correct channel or thread, where the user can review, edit, and send it themselves.
-
-- "draft a message", "write a draft", "make a draft": use `tool-gateway`'s `slack_send_message_draft`.
-- "send a message", "reply to X", "post in #channel": use `playground-slack-mcp`'s `send_message`.
-- When in doubt, prefer creating a draft.
-  The user can always send a draft, but cannot un-send a sent message.
-
-All disclosure, tone, formatting, and linking rules below apply to drafts as well, since the draft is what becomes the sent message.
+- "draft a message", "write a draft", "make a draft": create a native Slack draft with `tool-gateway`'s `slack_send_message_draft` in the intended conversation, and set `thread_ts` to the parent timestamp for a threaded reply.
+  A real draft appears in the compose box, where the user can review, edit, and send it, so do not just write proposed text in the chat.
+- "send a message", "reply to X", "post in #channel": send with `playground-slack-mcp`'s `send_message`.
+  If sending is unavailable, explain the limitation and provide the text in chat.
+- For text to copy and paste, show the message in chat.
+- When in doubt, prefer a draft, because the user can always send a draft but cannot un-send a message.
+  Report what the tool confirmed, including whether it saved a draft or sent the message.
 
 ## AI Disclosure
 
 Always identify the message as AI-generated.
 Prefix every message with a robot emoji and disclosure text.
-When the content of a message was directly influenced by a specific hint or direction from Justin in the chat, use the "influenced directly" variant.
-This distinguishes messages where Justin actively shaped the content from those where AI acted more autonomously.
+For a structured bot response that requires a literal value, such as Geekbot's single dash, send the value exactly as specified.
+When a specific hint or direction from the user in the chat shaped the content, use the "influenced directly" variant.
+This distinguishes messages where the user actively shaped the content from those where AI acted more autonomously.
+
+Name the user in the disclosure, with their first name in Slack and their full name on GitHub.
+Take the name from the user's instructions when they state it, otherwise from `git config user.name` or the messaging tool's profile of the current user.
 
 **Slack examples:**
 
-> 🤖 _This message was written by AI on behalf of Justin._
+> 🤖 _This message was written by AI on behalf of <first name>._
 
-> 🤖 _This message was written by AI, but influenced directly and reviewed by Justin._
+> 🤖 _This message was written by AI, but influenced directly and reviewed by <first name>._
 
 This applies to all messages: DMs and channel posts.
 
 **GitHub examples:**
 
-> 🤖 *This comment was written by AI on behalf of Justin Harris.*
+> 🤖 *This comment was written by AI on behalf of <full name>.*
 
-> 🤖 *This comment was written by AI, but influenced directly and reviewed by Justin Harris.*
+> 🤖 *This comment was written by AI, but influenced directly and reviewed by <full name>.*
 
 This applies to all comments: new threads, replies, and PR review comments.
 
@@ -48,9 +49,7 @@ This applies to all comments: new threads, replies, and PR review comments.
 - Write in a professional, concise tone appropriate for the channel context.
 - Do not use excessive emoji beyond the required 🤖 prefix.
 - Prefer speaking in the active voice.
-- Do not use em dashes (—).
-  They are not Justin's style and read as an AI tell.
-  Use a period and start a new sentence, a comma, parentheses, a semicolon, or a colon instead, whichever fits best.
+- Follow the punctuation rules in `AGENTS.md`.
 
 ## Formatting
 
@@ -66,14 +65,14 @@ It records verified differences between the tools: which link syntax each one re
 
 ### Manual Slack Copy/Paste Blocks Shown in Chat
 
-When writing a message block in chat for Justin to manually copy and paste into Slack, prefer GitHub-style markdown links:
+When writing a message block in chat for the user to manually copy and paste into Slack, prefer GitHub-style markdown links:
 
 ```md
 [label](https://example.com)
 ```
 
-Justin copies from Codex chat, and this format survives that workflow better than Slack-native `<url|label>` links.
-Use Slack-native `<url|label>` only when creating a native Slack draft, sending through Slack API tools that expect raw Slack mrkdwn, or editing raw Slack message text.
+The user copies from the chat, and this format survives that workflow better than Slack-native `<url|label>` links.
+For native drafts, sends, and edits, follow the tool-specific link rules in [slack-formatting.md](slack-formatting.md).
 
 ## Tagging
 
@@ -95,8 +94,8 @@ Prefer links such as links to GitHub or documentation, but relative file paths a
 - **Never post PR-level comments**, such as with `gh pr comment`.
   PR-level comments are noise.
 - **Keep new review feedback pending by default.**
-  Create the pending review comment and tell Justin it is ready for review.
-  Do not submit an entire review unless Justin explicitly asks to publish it.
+  Create the pending review comment and tell the user it is ready for review.
+  Do not submit an entire review unless the user explicitly asks to publish it.
 - **Reply within an existing relevant thread; never create a duplicate thread as a workaround for missing draft-reply support.**
   Requests to reply to or elaborate on a specific comment follow the targeted-reply exception in [review-pr](../review-pr/SKILL.md#replies-to-existing-review-threads).
   That exception permits only the requested reply, and an explicit draft-only instruction still applies.

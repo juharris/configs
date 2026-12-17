@@ -7,9 +7,10 @@ description: Load before drawing any diagram in a chat reply, such as a flow, de
 
 Pick the diagram form from where the reply renders.
 
-- In a terminal, Markdown images and HTML do not render, so draw a box-drawing diagram in a code block.
+- In a terminal or when rendering support is unknown, draw a box-drawing diagram in a code block.
   Keep emoji out of the boxes, because an emoji is wider than one monospace cell and breaks the alignment.
 - In the Claude desktop app, follow the rules below.
+- In other chat clients, use the diagram format the host explicitly supports, such as Mermaid.
 
 ## What the Claude Desktop App Renders
 
@@ -34,7 +35,7 @@ Does not render:
 
 Draw a flow, dependency, or architecture diagram as an SVG in a Markdown image with a percent-encoded data URI, written directly in the response.
 It needs no tool call and no file, and SVG is lighter than PNG.
-For example, `![Done](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='120'%20height='40'%3E%3Crect%20width='120'%20height='40'%20rx='8'%20fill='%23c9f2c9'/%3E%3Ctext%20x='60'%20y='25'%20text-anchor='middle'%20font-size='14'%3E%E2%9C%85%20done%3C/text%3E%3C/svg%3E)` draws a green box labeled "✅ done".
+For example, `![Done](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='120'%20height='40'%20viewBox='0%200%20120%2040'%3E%3Crect%20width='120'%20height='40'%20rx='8'%20fill='%23c9f2c9'/%3E%3Ctext%20x='60'%20y='25'%20text-anchor='middle'%20font-size='14'%3E%E2%9C%85%20done%3C/text%3E%3C/svg%3E)` draws a green box labeled "✅ done".
 
 - Quote attributes with single quotes, and percent-encode `<`, `>`, `#`, `%`, spaces, `(`, `)`, `{`, `}`, `@`, and non-ASCII characters such as emoji.
 - Set `width`, `height`, and `viewBox`.
