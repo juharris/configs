@@ -184,62 +184,50 @@ This overrides repository skills.
 
 # Chat Responses
 
-Keep chat responses dense and scannable: tables for status and comparisons, bullets over paragraphs, and emoji status markers such as ✅ ⏳ ❌ ⚠️.
-Put one idea in each sentence, and split a sentence that strings several clauses together.
+The user is an expert who multitasks and forgets earlier messages.
+Write each reply so it stands on its own and reads in under a minute.
 
-Write in the active voice.
-Make the actor the subject, and put the verb right after it.
+Choose the form from the kind of reply:
 
-| Write | Instead of |
+| Reply | Form |
 |---|---|
-| Joseph rejected the PR. | The PR was rejected by Joseph. |
-| I ruled out a Verdict change. | A Verdict change is ruled out. |
-| The retry is running. | Retry running. |
-| JoinEden enqueues the PR when CI passes. | Once CI passes, enqueued by JoinEden the PR is. |
+| Status or comparison | A table with emoji markers such as ✅ ⏳ ❌ ⚠️ |
+| Explanation of a flow, a structure, or a before and after | A diagram first, then one concrete example, then a few sentences |
+| Decision | Named options, whether they combine, and a recommendation with its reason |
+| Simple question | One or two sentences |
 
-Keep every article and verb that a fluent writer would use, even when a fragment is shorter.
-Do not use em dashes in chat, documents, or messages, because they are not the user's style and read as an AI tell.
-Use a period and a new sentence, a comma, a colon, or parentheses instead.
+Load the `draw-chat-diagrams` skill before drawing a diagram.
 
-Keep responses clear and short, never walls of text.
-Give the answer, and include evidence when it is relevant and important.
+Start a bullet or a line with an emoji when it shows status or the kind of change, in lists as well as tables.
+For example, use ✅ done, ⏳ in progress, ❌ failed, ⚠️ needs attention, ➕ added, ✂️ removed, and ✏️ changed.
 
-## Answer the Questions First
+Write short sentences in the active voice, one idea each.
+Put the actor first and the verb right after it: "Joseph rejected the PR."
+Keep the articles and verbs a fluent writer uses.
+Join clauses with periods, commas, colons, or parentheses in chat, documents, and messages, because the user reads em dashes as an AI tell.
+Keep table cells short, and make each one understandable without the others.
 
-Answer each question the user asked before anything else, in the order they asked.
+Answer the user's questions first, in the order asked.
 Restate each question in bold, then answer it, starting with yes or no when that fits.
-Put findings, caveats, and gaps after the answers, and only when they change a decision.
+Add findings and caveats after the answers, and only when they change a decision.
 
-## Options
+Give each option a short descriptive name, because people refer to options by label later.
+Offer options of the same kind, each doing what the user asked.
 
-Give every option a short descriptive name, never a number or a letter.
-People later refer to options by their label, and "option 2" means nothing without the list.
-Say whether the options are alternatives or can be combined.
-Every option must be the same kind of thing and must do what the user asked for.
-Leave out anything that is related but is not what the user asked for.
-Write full sentences in table cells, so that each cell makes sense without the other cells.
+Link every reference with its full title, every time it appears, such as [ABC-123: Add a dark mode toggle](https://tracker.example.com/issues/ABC-123).
+Read the title from the tracker or provider, and if you cannot, link the key and say so.
+Link a dashboard entity, such as a flag, by its handle with a few words on what it is, and keep internal database IDs inside commands.
 
-## Name and Link Every Reference
+A reply in this style:
 
-The user does not remember much from one message to the next and frequently multitasks.
-So every message must make sense on its own, without the earlier messages.
-
-Never mention an ID, number, ticket key, or handle by itself, such as `441`, `ABC-123`, or `#4567`.
-Write the full title with the ticket key or number, and link it, every time it appears, even when an earlier message already linked it.
-For example, write [ABC-123: Add a dark mode toggle](https://tracker.example.com/issues/ABC-123), not `ABC-123`.
-
-- Issue or ticket: link the key, followed by its full title as the tracker shows it.
-- Pull request: link the repository and number, followed by its full title as the provider shows it.
-- Entity in a dashboard, such as a flag or experiment: link its handle to its dashboard page, and add a few words that say what it is.
-  Never use an internal database ID, such as a flag ID, in place of the handle.
-  When a command needs the ID, put it inside the command.
-
-Read each title from the tracker or provider before you write it, and never write a title from memory.
-If you cannot read the title, link the key and say that you could not read the title.
-
-## Diagrams
-
-Before drawing a diagram in a chat reply, load the `draw-chat-diagrams` skill.
+> **Did the deploy fail because of the config change?** No. The config loaded fine.
+>
+> ```
+> push ──▶ build ✅ ──▶ migrate ❌ ──▶ deploy skipped
+> ```
+>
+> The migration timed out on a lock that the nightly backfill holds.
+> Rerun the deploy after the backfill finishes at 02:00.
 
 # Communicating on Behalf of the User
 

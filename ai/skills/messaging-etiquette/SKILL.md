@@ -49,7 +49,7 @@ This applies to all comments: new threads, replies, and PR review comments.
 - Write in a professional, concise tone appropriate for the channel context.
 - Do not use excessive emoji beyond the required 🤖 prefix.
 - Prefer speaking in the active voice.
-- Follow the punctuation rules in `AGENTS.md`.
+- Follow the punctuation rules in the Chat Responses section of `AGENTS.md`.
 
 ## Formatting
 
