@@ -7,7 +7,7 @@ Personal configuration files for Claude Code and other AI tools.
 - `AGENTS.md`: Personal instructions loaded by AI tools in all projects.
   [setup.sh](setup.sh) lists each tool's destination, including [Claude Code's user instructions](https://code.claude.com/docs/en/memory).
 - `code-review-guidelines.md`: Review criteria for the `/review-pr` skill, which `AGENTS.md` also points to for general coding guidelines.
-- `javascript/code-guidelines.md` and `ruby/code-guidelines.md`: Language-specific guidelines.
+- `javascript/code-guidelines.md`, `ruby/code-guidelines.md`, and `rust/code-guidelines.md`: Language-specific guidelines.
 - `skills/`: Custom skills, one directory per skill with a `SKILL.md` and any supporting files it links to.
 - `setup.sh`: Script to create the symlinks on a new machine.
 
