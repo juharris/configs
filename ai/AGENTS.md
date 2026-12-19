@@ -108,7 +108,7 @@ Encapsulate shared logic in a method or class and reuse it across callers.
   In a web page, show each one in the browser's own field, such as `<input type="date" inert>`, as [Dates and Times for People](~/workspace/configs/ai/javascript/code-guidelines.md#dates-and-times-for-people) describes.
 
 See more guidelines in [code-review-guidelines.md](~/workspace/configs/ai/code-review-guidelines.md).
-See JavaScript-specific guidelines in [javascript/code-guidelines.md](~/workspace/configs/ai/javascript/code-guidelines.md) and Ruby-specific guidelines in [ruby/code-guidelines.md](~/workspace/configs/ai/ruby/code-guidelines.md).
+See JavaScript-specific guidelines in [javascript/code-guidelines.md](~/workspace/configs/ai/javascript/code-guidelines.md), Ruby-specific guidelines in [ruby/code-guidelines.md](~/workspace/configs/ai/ruby/code-guidelines.md), and Rust-specific guidelines in [rust/code-guidelines.md](~/workspace/configs/ai/rust/code-guidelines.md).
 
 ## Secrets and Environment Variables
 
